@@ -1,0 +1,804 @@
+{
+  "lpaport_test_cases": "1.0",
+  "model": {
+    "model_version": "test",
+    "dims": ["dim1", "dim2", "dim3"],
+    "G": 4
+  },
+  "tolerance": 1e-08,
+  "cases": [
+    {
+      "id": "typical_profile_1",
+      "input": {
+        "dim1": -1.6406055344185784,
+        "dim2": -0.30581541976697107,
+        "dim3": -2.3427231203589596
+      },
+      "expected": {
+        "posterior": [0.99999820028424347, 3.7174762863722733e-07, 1.4279681269907324e-06, 5.1452832153722639e-21],
+        "noise": null,
+        "profile": 1,
+        "confidence": 0.99999820028424347,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "typical_profile_2",
+      "input": {
+        "dim1": 4.8132521672816022,
+        "dim2": -1.4040997517407512,
+        "dim3": -1.0182631273559575
+      },
+      "expected": {
+        "posterior": [4.842304255551924e-07, 0.99999929050647418, 4.2686097762814877e-11, 2.2522041394711163e-07],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.99999929050647418,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "typical_profile_3",
+      "input": {
+        "dim1": 0.91897737160821824,
+        "dim2": 2.3079783990593614,
+        "dim3": 1.307901520114146
+      },
+      "expected": {
+        "posterior": [0.017755537735373007, 3.2354961639232956e-07, 0.94889567570127953, 0.033348463013730831],
+        "noise": null,
+        "profile": 3,
+        "confidence": 0.94889567570127953,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "typical_profile_4",
+      "input": {
+        "dim1": 4.121058163102937,
+        "dim2": 0.74916998180464034,
+        "dim3": 3.5265482106032757
+      },
+      "expected": {
+        "posterior": [9.6906861944600387e-09, 0.0016638573589791514, 0.025564463218650791, 0.97277166973168439],
+        "noise": null,
+        "profile": 4,
+        "confidence": 0.97277166973168439,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "borderline_1",
+      "input": {
+        "dim1": 2.1947251537875982,
+        "dim2": 1.9317564782358625,
+        "dim3": 3.3502824004264671
+      },
+      "expected": {
+        "posterior": [9.6840021719736626e-07, 1.6591833798076804e-07, 0.50004305915356551, 0.49995580652787902],
+        "noise": null,
+        "profile": 3,
+        "confidence": 0.50004305915356551,
+        "borderline": true,
+        "second_profile": 4,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "borderline_2",
+      "input": {
+        "dim1": 1.5977688863909374,
+        "dim2": -1.0069365755821251,
+        "dim3": -0.96965069452596342
+      },
+      "expected": {
+        "posterior": [0.5002325625563685, 0.49972338663435534, 4.4050539264866282e-05, 2.7001171336900267e-10],
+        "noise": null,
+        "profile": 1,
+        "confidence": 0.5002325625563685,
+        "borderline": true,
+        "second_profile": 2,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "borderline_3",
+      "input": {
+        "dim1": 4.7152759471045202,
+        "dim2": 1.839544710928215,
+        "dim3": 1.5476781599359568
+      },
+      "expected": {
+        "posterior": [9.4973613135443711e-09, 0.48521490520057459, 0.010511034813161291, 0.50427405048890295],
+        "noise": null,
+        "profile": 4,
+        "confidence": 0.50427405048890295,
+        "borderline": true,
+        "second_profile": 2,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "borderline_4",
+      "input": {
+        "dim1": 3.4456957858660182,
+        "dim2": 2.9827201553538671,
+        "dim3": 2.4560954556610901
+      },
+      "expected": {
+        "posterior": [4.164415725400352e-09, 6.8349116943941177e-05, 0.49342956736852883, 0.5065020793501116],
+        "noise": null,
+        "profile": 4,
+        "confidence": 0.5065020793501116,
+        "borderline": true,
+        "second_profile": 3,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "borderline_5",
+      "input": {
+        "dim1": 2.2071073276041511,
+        "dim2": 3.1514006859781727,
+        "dim3": 3.9040030063039297
+      },
+      "expected": {
+        "posterior": [1.2985967129632851e-09, 5.6040622474689376e-10, 0.49292344307255631, 0.50707655506844096],
+        "noise": null,
+        "profile": 4,
+        "confidence": 0.50707655506844096,
+        "borderline": true,
+        "second_profile": 3,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_1",
+      "input": {
+        "dim1": 2.6456045352095825,
+        "dim2": 1.4803603920824704,
+        "dim3": 2.5566995544564195
+      },
+      "expected": {
+        "posterior": [1.5032157375768629e-05, 0.00012386490675340872, 0.478748054805962, 0.52111304812990922],
+        "noise": null,
+        "profile": 4,
+        "confidence": 0.52111304812990922,
+        "borderline": true,
+        "second_profile": 3,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_2",
+      "input": {
+        "dim1": 1.3430388251704113,
+        "dim2": 0.39437916822157226,
+        "dim3": -0.71037114584988026
+      },
+      "expected": {
+        "posterior": [0.97867471518797222, 0.017393705104648726, 0.0039313880738853215, 1.9163349417199157e-07],
+        "noise": null,
+        "profile": 1,
+        "confidence": 0.97867471518797222,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_3",
+      "input": {
+        "dim1": 3.1332935218979663,
+        "dim2": 3.7612078350327223,
+        "dim3": 1.0381617441438176
+      },
+      "expected": {
+        "posterior": [2.4216988139792782e-07, 5.3239230433953165e-05, 0.64168356682531802, 0.3582629517743669],
+        "noise": null,
+        "profile": 3,
+        "confidence": 0.64168356682531802,
+        "borderline": true,
+        "second_profile": 4,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_4",
+      "input": {
+        "dim1": -0.70749515696211962,
+        "dim2": -1.0479844128077418,
+        "dim3": -1.408850456073194
+      },
+      "expected": {
+        "posterior": [0.99993754508543131, 5.6328226651140645e-05, 6.1266879172469231e-06, 9.7619209965345596e-18],
+        "noise": null,
+        "profile": 1,
+        "confidence": 0.99993754508543131,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_5",
+      "input": {
+        "dim1": -0.46164473036056602,
+        "dim2": -0.3892371817183789,
+        "dim3": 0.65253645217151712
+      },
+      "expected": {
+        "posterior": [0.9992600002102161, 2.3018600980514127e-07, 0.00073976945668707383, 1.4708703898262746e-10],
+        "noise": null,
+        "profile": 1,
+        "confidence": 0.9992600002102161,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_6",
+      "input": {
+        "dim1": 3.8655504654631394,
+        "dim2": 0.091763387531542853,
+        "dim3": -0.7075806254847572
+      },
+      "expected": {
+        "posterior": [4.7262014734716074e-05, 0.99993645588657176, 1.8937402479480617e-06, 1.4388358445860335e-05],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.99993645588657176,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_7",
+      "input": {
+        "dim1": 0.38418535782634461,
+        "dim2": 0.37472440677865465,
+        "dim3": 1.44182041019987
+      },
+      "expected": {
+        "posterior": [0.89955144836265433, 2.4975705956899979e-06, 0.10041242638542762, 3.3627681322293229e-05],
+        "noise": null,
+        "profile": 1,
+        "confidence": 0.89955144836265433,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_8",
+      "input": {
+        "dim1": 2.6955525474386817,
+        "dim2": 2.2034197379226121,
+        "dim3": 3.6849416561308996
+      },
+      "expected": {
+        "posterior": [1.5565441882550355e-08, 2.190027328825141e-07, 0.43244358024709745, 0.56755618518472772],
+        "noise": null,
+        "profile": 4,
+        "confidence": 0.56755618518472772,
+        "borderline": true,
+        "second_profile": 3,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_9",
+      "input": {
+        "dim1": 3.3357686828813358,
+        "dim2": 2.2761496838509565,
+        "dim3": 2.2296095316283506
+      },
+      "expected": {
+        "posterior": [1.8192460925808799e-07, 0.00061715567061105896, 0.35546140248536279, 0.64392125991941696],
+        "noise": null,
+        "profile": 4,
+        "confidence": 0.64392125991941696,
+        "borderline": true,
+        "second_profile": 3,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_10",
+      "input": {
+        "dim1": 3.580713108727811,
+        "dim2": -0.54775571380470622,
+        "dim3": 0.11220315942857921
+      },
+      "expected": {
+        "posterior": [0.00017386714318346673, 0.99978097632104035, 7.587110857891562e-06, 3.7569424918414615e-05],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.99978097632104035,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_11",
+      "input": {
+        "dim1": 2.2946935463743952,
+        "dim2": 0.92839319813491916,
+        "dim3": 2.6556593463987546
+      },
+      "expected": {
+        "posterior": [0.00031826348114056202, 0.00011281057117076962, 0.61678647146674326, 0.38278245448094561],
+        "noise": null,
+        "profile": 3,
+        "confidence": 0.61678647146674326,
+        "borderline": true,
+        "second_profile": 4,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_12",
+      "input": {
+        "dim1": 4.6509529561470737,
+        "dim2": 1.0199957613125681,
+        "dim3": 1.1141792279028804
+      },
+      "expected": {
+        "posterior": [9.9262329405830645e-08, 0.91410094665091002, 0.00044189224304684604, 0.085457061843713655],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.91410094665091002,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_13",
+      "input": {
+        "dim1": 5.9435363122528564,
+        "dim2": 1.1134257694572538,
+        "dim3": 0.81281879563976067
+      },
+      "expected": {
+        "posterior": [3.0074924704593297e-11, 0.98550755989462269, 7.3793376924332795e-07, 0.014491702141533617],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.98550755989462269,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_14",
+      "input": {
+        "dim1": 3.9800448826563648,
+        "dim2": 0.60138923976502234,
+        "dim3": -0.50159499278209374
+      },
+      "expected": {
+        "posterior": [2.7293991183867873e-05, 0.99974663972124478, 1.6411656224244929e-05, 0.00020965463134735011],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.99974663972124478,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_15",
+      "input": {
+        "dim1": 3.8836045284778837,
+        "dim2": -1.0391961621083539,
+        "dim3": 0.37702090110555025
+      },
+      "expected": {
+        "posterior": [4.4801428315710116e-05, 0.99991501203614419, 9.4204941789042734e-07, 3.9244486121764213e-05],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.99991501203614419,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_16",
+      "input": {
+        "dim1": 3.7836242092197527,
+        "dim2": 0.64650597149930711,
+        "dim3": 1.4853258515398551
+      },
+      "expected": {
+        "posterior": [2.900259745167495e-05, 0.68932276882121712, 0.017111871115657141, 0.29353635746567386],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.68932276882121712,
+        "borderline": true,
+        "second_profile": 4,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_17",
+      "input": {
+        "dim1": -0.58952094618807205,
+        "dim2": 0.26317564640547375,
+        "dim3": 1.7635520027849219
+      },
+      "expected": {
+        "posterior": [0.9847904173784201, 1.7730695227036381e-09, 0.01520892021775385, 6.6063075672219665e-07],
+        "noise": null,
+        "profile": 1,
+        "confidence": 0.9847904173784201,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_18",
+      "input": {
+        "dim1": 4.9647327695299994,
+        "dim2": -0.37857066018068442,
+        "dim3": 0.33678661243122382
+      },
+      "expected": {
+        "posterior": [9.274667762613493e-08, 0.99943376066680678, 7.9320485067422549e-08, 0.00056606726603091676],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.99943376066680678,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_19",
+      "input": {
+        "dim1": -0.63573645394897682,
+        "dim2": 0.95101280757681639,
+        "dim3": -0.38816750592136023
+      },
+      "expected": {
+        "posterior": [0.99919474144755882, 2.8446156463640383e-08, 0.00080522986603413901, 2.4025096633877221e-10],
+        "noise": null,
+        "profile": 1,
+        "confidence": 0.99919474144755882,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_20",
+      "input": {
+        "dim1": 4.3801882539167041,
+        "dim2": 0.0035656944607460081,
+        "dim3": 0.26767257514938636
+      },
+      "expected": {
+        "posterior": [1.890440484778723e-06, 0.99931322905326225, 3.0968358473970237e-06, 0.00068178367040541395],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.99931322905326225,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_21",
+      "input": {
+        "dim1": 3.1292223663946572,
+        "dim2": 0.23309966491726661,
+        "dim3": -0.7146409843470084
+      },
+      "expected": {
+        "posterior": [0.0025527091824613548, 0.99736504161383877, 6.9957808389807495e-05, 1.2291395310123008e-05],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.99736504161383877,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_22",
+      "input": {
+        "dim1": 3.4591272554857384,
+        "dim2": -0.88476315047843268,
+        "dim3": -0.89901547571786711
+      },
+      "expected": {
+        "posterior": [0.00021231318655373014, 0.99978750664558491, 1.0987864980264772e-07, 7.0289211634405548e-08],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.99978750664558491,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_23",
+      "input": {
+        "dim1": 4.676452747462629,
+        "dim2": -0.25439255378659248,
+        "dim3": 0.22609372252647922
+      },
+      "expected": {
+        "posterior": [4.2449342606802246e-07, 0.99961535718855321, 2.9771896317160543e-07, 0.00038392059905761411],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.99961535718855321,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_24",
+      "input": {
+        "dim1": 1.7741079172111953,
+        "dim2": 2.983557132921598,
+        "dim3": 2.0387616001553956
+      },
+      "expected": {
+        "posterior": [1.0457244042538329e-05, 9.9176038785916774e-08, 0.70331085274316052, 0.29667859083675829],
+        "noise": null,
+        "profile": 3,
+        "confidence": 0.70331085274316052,
+        "borderline": true,
+        "second_profile": 4,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_25",
+      "input": {
+        "dim1": 2.5112377700872295,
+        "dim2": -1.9593332686207454,
+        "dim3": -1.3388858047632748
+      },
+      "expected": {
+        "posterior": [0.0032099063542562153, 0.99679008097615618, 1.2666900416758489e-08, 2.687323939561291e-12],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.99679008097615618,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_26",
+      "input": {
+        "dim1": 0.38984323641143104,
+        "dim2": -0.23864710091303279,
+        "dim3": 0.099078486897198184
+      },
+      "expected": {
+        "posterior": [0.99842675869516817, 9.1612901390086991e-05, 0.0014816259293866086, 2.4740548892121252e-09],
+        "noise": null,
+        "profile": 1,
+        "confidence": 0.99842675869516817,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_27",
+      "input": {
+        "dim1": 4.6892437329771832,
+        "dim2": -1.2436068701618528,
+        "dim3": -0.87395551603819321
+      },
+      "expected": {
+        "posterior": [7.821784315096268e-07, 0.99999876837588608, 2.0677233035857699e-10, 4.4923890974823723e-07],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.99999876837588608,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_28",
+      "input": {
+        "dim1": 3.3184600569523615,
+        "dim2": 1.6607179322444878,
+        "dim3": 3.7600786333487868
+      },
+      "expected": {
+        "posterior": [7.7105450917132758e-09, 1.0092293146797085e-05, 0.24960782233348217, 0.75038207766282561],
+        "noise": null,
+        "profile": 4,
+        "confidence": 0.75038207766282561,
+        "borderline": true,
+        "second_profile": 3,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_29",
+      "input": {
+        "dim1": 3.0615169608061499,
+        "dim2": -0.81077903509536464,
+        "dim3": 0.80593663061109255
+      },
+      "expected": {
+        "posterior": [0.005002917320254323, 0.99433029370932846, 0.00035942562078733194, 0.00030736334962958966],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.99433029370932846,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "random_30",
+      "input": {
+        "dim1": -0.41499456329967976,
+        "dim2": -0.15875460471601593,
+        "dim3": 0.73275004220910189
+      },
+      "expected": {
+        "posterior": [0.99852641210109783, 1.62741704045565e-07, 0.0014734241719517062, 9.852466049779254e-10],
+        "noise": null,
+        "profile": 1,
+        "confidence": 0.99852641210109783,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "all_min",
+      "input": {
+        "dim1": -2.2146998871774999,
+        "dim2": -2.8889206716795455,
+        "dim3": -3.0080485989204804
+      },
+      "expected": {
+        "posterior": [0.96641492512066784, 0.033584897863709058, 1.7701562474918284e-07, 1.4517853371284156e-31],
+        "noise": null,
+        "profile": 1,
+        "confidence": 0.96641492512066784,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": true
+      }
+    },
+    {
+      "id": "all_max",
+      "input": {
+        "dim1": 6.3213339330220375,
+        "dim2": 4.3730185570962732,
+        "dim3": 4.6390196582172996
+      },
+      "expected": {
+        "posterior": [2.7096777192520772e-21, 0.01454170121485638, 0.98529278570418843, 0.000165513080955074],
+        "noise": null,
+        "profile": 3,
+        "confidence": 0.98529278570418843,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": false,
+        "atypical": true
+      }
+    },
+    {
+      "id": "centre",
+      "input": {
+        "dim1": 2.1686740813849408,
+        "dim2": 0.79028019509389813,
+        "dim3": 0.84681518653505894
+      },
+      "expected": {
+        "posterior": [0.16524554145343764, 0.1074377629041071, 0.6959059438433387, 0.031410751799116871],
+        "noise": null,
+        "profile": 3,
+        "confidence": 0.6959059438433387,
+        "borderline": true,
+        "second_profile": 1,
+        "out_of_range": false,
+        "atypical": false
+      }
+    },
+    {
+      "id": "far_above",
+      "input": {
+        "dim1": 12.342749485533743,
+        "dim2": 10.285433978014368,
+        "dim3": 10.206203580436544
+      },
+      "expected": {
+        "posterior": [2.743743989437571e-81, 0.99999628251284267, 3.7174871575082696e-06, 6.0274280177432232e-60],
+        "noise": null,
+        "profile": 2,
+        "confidence": 0.99999628251284267,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": true,
+        "atypical": true
+      }
+    },
+    {
+      "id": "far_below",
+      "input": {
+        "dim1": -8.236115439689204,
+        "dim2": -8.8013360925976407,
+        "dim3": -8.5752325211397249
+      },
+      "expected": {
+        "posterior": [3.9702695969979397e-33, 1, 2.1815596043767238e-26, 5.4858974282777272e-130],
+        "noise": null,
+        "profile": 2,
+        "confidence": 1,
+        "borderline": false,
+        "second_profile": null,
+        "out_of_range": true,
+        "atypical": true
+      }
+    }
+  ],
+  "raw_cases": null
+}

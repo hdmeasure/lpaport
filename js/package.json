@@ -1,0 +1,13 @@
+{
+  "name": "lpaport",
+  "version": "0.1.0",
+  "description": "Dependency-free scorer for latent profile (Gaussian mixture) models exported from R with lpaport.",
+  "main": "lpaport.js",
+  "files": ["lpaport.js", "README.md", "LICENSE"],
+  "repository": { "type": "git", "url": "git+https://github.com/hdmeasure/lpaport.git", "directory": "js" },
+  "homepage": "https://github.com/hdmeasure/lpaport#readme",
+  "scripts": { "test": "node test/run.js && node test/run_apps_script.js" },
+  "keywords": ["latent profile analysis", "gaussian mixture", "mclust", "psychometrics", "classification"],
+  "author": "Hasan Djidu",
+  "license": "MIT"
+}

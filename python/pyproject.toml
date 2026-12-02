@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lpaport"
+version = "0.1.0"
+description = "Dependency-free scorer for latent profile (Gaussian mixture) models exported from R with lpaport"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Hasan Djidu" }]
+keywords = ["latent profile analysis", "gaussian mixture", "mclust", "psychometrics"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.urls]
+Homepage = "https://github.com/hdmeasure/lpaport"
+Issues = "https://github.com/hdmeasure/lpaport/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

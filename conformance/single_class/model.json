@@ -1,0 +1,71 @@
+{
+  "lpaport": "1.0",
+  "meta": {
+    "model_version": "test",
+    "description": null,
+    "created": "2026-12-02T15:40:49Z",
+    "generator": "lpaport 0.1.0 (R)",
+    "source": "mclust 6.1.2",
+    "mclust_model": "XXX",
+    "n_calibration": 450,
+    "loglik": -2412.2527822425304,
+    "bic": -4879.4887927299405,
+    "recipe_check": null
+  },
+  "dims": ["dim1", "dim2", "dim3"],
+  "preprocess": null,
+  "model": {
+    "type": "gaussian_mixture",
+    "covariance_form": "full",
+    "classes": [
+      {
+        "profile": 1,
+        "mclust_class": 1,
+        "proportion": 1,
+        "mean": [2.1686740813849399, 0.79028019509389913, 0.84681518653505872],
+        "log_det": 2.2074922774054335,
+        "inv_chol": [
+          [0.53579881693684384, 0, 0],
+          [-0.063113983854275302, 0.67706193124859193, 0],
+          [-0.064147816766093685, -0.62258335654850816, 0.91415322669454868]
+        ]
+      }
+    ],
+    "noise": null
+  },
+  "profiles": [
+    {
+      "id": 1,
+      "label": "Profile 1",
+      "description": null,
+      "mclust_class": 1
+    }
+  ],
+  "decision": {
+    "borderline_threshold": 0.69999999999999996
+  },
+  "region": {
+    "min": [-2.2146998871774999, -2.8889206716795455, -3.0080485989204804],
+    "max": [6.3213339330220375, 4.3730185570962732, 4.6390196582172996],
+    "mahalanobis2_max": 14.67212076550847,
+    "quantile": 0.999,
+    "n": 450
+  },
+  "selfcheck": [
+    {
+      "input": [2.1686740813849408, 0.79028019509389813, 0.84681518653505894],
+      "posterior": [1],
+      "noise": null
+    },
+    {
+      "input": [-0.62645381074233242, 0.4501871012726556, 0.89367370242551325],
+      "posterior": [1],
+      "noise": null
+    },
+    {
+      "input": [17.519566945744867, 13.29610627839577, 13.680277908861651],
+      "posterior": [1],
+      "noise": null
+    }
+  ]
+}

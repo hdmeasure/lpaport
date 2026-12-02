@@ -1,0 +1,520 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lpaport-1.0.schema.json",
+  "title": "lpaport portable latent profile model, schema 1.0",
+  "description": "Gaussian mixture (latent profile) model exported for scoring outside R. For each profile k: z = W_k (x - mean_k); logdens_k = log(proportion_k) - 0.5 * (d * log(2*pi) + log_det_k + sum(z^2)). W_k is diag(inv_sd) for diagonal models and inv_chol (row-major, lower triangular) for full models. A noise component adds logdens_0 = log(proportion_0) + log_density_0. Posteriors are exp(logdens - max) normalised to sum 1.",
+  "type": "object",
+  "required": [
+    "lpaport",
+    "meta",
+    "dims",
+    "model",
+    "profiles",
+    "decision",
+    "selfcheck"
+  ],
+  "properties": {
+    "lpaport": {
+      "type": "string",
+      "pattern": "^1\\."
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "model_version",
+        "created",
+        "generator",
+        "mclust_model"
+      ],
+      "properties": {
+        "model_version": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created": {
+          "type": "string"
+        },
+        "generator": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "mclust_model": {
+          "type": "string"
+        },
+        "n_calibration": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "loglik": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bic": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "recipe_check": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "n": {
+              "type": "integer"
+            },
+            "max_abs_diff": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "dims": {
+      "description": "Dimension names. Input vectors must follow this order.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "preprocess": {
+      "description": "Optional recipe turning raw responses into the dimension scores. Inputs are read first, then steps run in order. A value that is absent, null, or a blank string takes the input's 'missing' value, otherwise the respondent is 'incomplete'. A value that is not a number (numeric text must match ^[+-]?([0-9]+(\\.[0-9]*)?|\\.[0-9]+)([eE][+-]?[0-9]+)?$ after trimming), lies outside values/min/max, or has no entry in a lookup table gives status 'invalid'.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "inputs",
+        "steps",
+        "selfcheck"
+      ],
+      "properties": {
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "missing": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "op",
+                  "output",
+                  "inputs",
+                  "table"
+                ],
+                "properties": {
+                  "op": {
+                    "const": "combine"
+                  },
+                  "output": {
+                    "type": "string"
+                  },
+                  "inputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  },
+                  "table": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 1
+                    },
+                    "minItems": 1
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "op",
+                  "output",
+                  "input",
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "op": {
+                    "const": "recode"
+                  },
+                  "output": {
+                    "type": "string"
+                  },
+                  "input": {
+                    "type": "string"
+                  },
+                  "from": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 1
+                  },
+                  "to": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 1
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "op",
+                  "output",
+                  "inputs",
+                  "weights"
+                ],
+                "properties": {
+                  "op": {
+                    "const": "weighted_mean"
+                  },
+                  "output": {
+                    "type": "string"
+                  },
+                  "inputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  },
+                  "weights": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 1
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "op",
+                  "output",
+                  "input",
+                  "center",
+                  "scale"
+                ],
+                "properties": {
+                  "op": {
+                    "const": "standardize"
+                  },
+                  "output": {
+                    "type": "string"
+                  },
+                  "input": {
+                    "type": "string"
+                  },
+                  "center": {
+                    "type": "number"
+                  },
+                  "scale": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "selfcheck": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "raw",
+              "status"
+            ],
+            "properties": {
+              "raw": {
+                "type": "object"
+              },
+              "status": {
+                "enum": [
+                  "ok",
+                  "incomplete",
+                  "invalid"
+                ]
+              },
+              "dims": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "type",
+        "covariance_form",
+        "classes"
+      ],
+      "properties": {
+        "type": {
+          "const": "gaussian_mixture"
+        },
+        "covariance_form": {
+          "enum": [
+            "diagonal",
+            "full"
+          ]
+        },
+        "classes": {
+          "description": "One entry per profile, in profile order.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "profile",
+              "mclust_class",
+              "proportion",
+              "mean",
+              "log_det"
+            ],
+            "properties": {
+              "profile": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "mclust_class": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "proportion": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "mean": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "log_det": {
+                "type": "number"
+              },
+              "inv_sd": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "inv_chol": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "inv_sd"
+                ]
+              },
+              {
+                "required": [
+                  "inv_chol"
+                ]
+              }
+            ]
+          }
+        },
+        "noise": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "proportion",
+            "log_density"
+          ],
+          "properties": {
+            "proportion": {
+              "type": "number"
+            },
+            "log_density": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "mclust_class"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mclust_class": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "borderline_threshold"
+      ],
+      "properties": {
+        "borderline_threshold": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        }
+      }
+    },
+    "region": {
+      "description": "Calibration region. out_of_range: any score outside [min, max]. atypical: sum(z^2) for the most probable profile above mahalanobis2_max.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "min": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "max": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "mahalanobis2_max": {
+          "type": "number"
+        },
+        "quantile": {
+          "type": "number"
+        },
+        "n": {
+          "type": "integer"
+        }
+      }
+    },
+    "selfcheck": {
+      "description": "Inputs with posteriors computed by mclust. Scorers must reproduce them (|difference| <= 1e-8) before scoring.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "input",
+          "posterior"
+        ],
+        "properties": {
+          "input": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "posterior": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "noise": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

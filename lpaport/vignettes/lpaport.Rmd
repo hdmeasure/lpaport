@@ -1,0 +1,140 @@
+---
+title: "From a latent profile model in R to classification on any platform"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{From a latent profile model in R to classification on any platform}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+run <- requireNamespace("mclust", quietly = TRUE)
+knitr::opts_chunk$set(eval = run)
+```
+
+Latent profile models are usually estimated in R, but classification of new
+respondents often has to happen elsewhere: on a web server, in a mobile app,
+or in a spreadsheet script. Re-typing the formulas by hand is error prone, and
+mistakes do not raise errors: they silently assign wrong profiles. `lpaport`
+writes the fitted model to a self-describing JSON file and lets you prove that
+every scorer gives the answers `mclust` would give.
+
+## Data and recipe
+
+The package ships simulated responses of 800 students to 18 two-tier items.
+Each item has an answer tier and a reason tier, scored 0/1. The recipe turns
+the tiers into item categories and the items into six dimension scores.
+
+```{r}
+library(lpaport)
+dim(inquiry_sim)
+recipe <- lpa_example_recipe()
+recipe
+```
+
+A small recipe of your own looks like this:
+
+```{r}
+small <- lpa_recipe(
+  inputs = lpa_input(c("q1_answer", "q1_reason", "q2"), values = c(0, 1), missing = 0),
+  lpa_combine("q1", c("q1_answer", "q1_reason"),
+              rbind(c(0, 0, 1), c(0, 1, 2), c(1, 0, 3), c(1, 1, 4))),
+  lpa_weighted_mean("score", c("q1", "q2"), c(1.5, 0.5))
+)
+```
+
+## Calibration
+
+Dimension scores are computed once from the calibration responses and the
+profile model is estimated with `mclust` (or `tidyLPA`).
+
+```{r}
+library(mclust)
+dims <- c("PROBLEM", "QUESTION", "HYPOTHESIS", "DESIGN", "ANALYSIS", "CONCLUSION")
+scores <- local({
+  items <- paste0("I", 1:18)
+  cat4 <- sapply(items, function(i) {
+    a <- inquiry_sim[[paste0(i, "_answer")]]
+    r <- inquiry_sim[[paste0(i, "_reason")]]
+    1 + r + 2 * a
+  })
+  sapply(seq_along(dims), function(k) cat4[, (k - 1) * 3 + 1:3] %*% c(1.2, 0.8, 1.0) / 3)
+})
+colnames(scores) <- dims
+fit <- Mclust(scores, G = 4, modelNames = "EEI", verbose = FALSE)
+```
+
+## Export
+
+`lpa_order()` fixes the order of the classes, so that profile numbers keep
+their meaning after a recalibration. When `raw_data` is supplied, the export
+stops unless the recipe reproduces the calibration scores exactly.
+
+```{r}
+path <- tempfile(fileext = ".json")
+model <- lpa_export(
+  fit, path, order = "mean",
+  labels = c("Developing", "Design-leaning", "Question-leaning", "Proficient"),
+  borderline = 0.70, preprocess = recipe, raw_data = inquiry_sim
+)
+model
+model$meta$recipe_check
+```
+
+## Proving equivalence
+
+```{r}
+lpa_check(fit, path)
+cases <- lpa_test_cases(fit, model, raw_data = inquiry_sim)
+lpa_conform(model, cases)
+```
+
+Expected posteriors in the test cases come from `predict()` in `mclust`, and
+expected dimension scores of the calibration cases are the calibration scores,
+so the test is independent of the scoring code it checks. Scorers written in
+other languages should pass the same file:
+
+```{r, eval = FALSE}
+lpa_test_cases(fit, model, raw_data = inquiry_sim, file = "test_cases.json")
+```
+
+## Scoring new respondents
+
+```{r}
+new <- inquiry_sim[1:4, ]
+new$I1_answer[2] <- NA     # unanswered tier: counted as wrong by this recipe
+new$I1_answer[3] <- 5      # impossible value: refused, not classified
+out <- lpa_score(model, new)
+out[, c("status", "profile", "label", "confidence", "borderline", "second_profile", "note")]
+```
+
+`borderline` marks classifications whose confidence is below the threshold, and
+`second_profile` names the alternative. `out_of_range` and `atypical` warn when
+a response pattern lies outside what the model was calibrated on.
+
+## Deployment in other languages
+
+The JavaScript (browsers, Node.js, Google Apps Script) and Python scorers read
+the same file and refuse to run if the embedded self-check fails:
+
+```{r, eval = FALSE}
+# JavaScript
+#   const model = LpaPort.load(json);
+#   model.score({I1_answer: 1, I1_reason: 0, ...});
+#
+# Python
+#   model = lpaport.load("model.json")
+#   model.score({"I1_answer": 1, "I1_reason": 0, ...})
+```
+
+Store the dimension scores and the model version with every classification, not
+just the label: they let you re-score historical records after recalibration.
+
+## A note on privacy
+
+The self-check and test cases written by `lpa_export()` and
+`lpa_test_cases()` contain dimension scores (and, with `raw_data`, raw
+responses) drawn from the data you supply. Before publishing a model file,
+confirm that this is allowed, or generate the files from data that may be
+shared.

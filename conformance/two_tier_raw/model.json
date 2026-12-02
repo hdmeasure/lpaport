@@ -1,0 +1,827 @@
+{
+  "lpaport": "1.0",
+  "meta": {
+    "model_version": "test",
+    "description": null,
+    "created": "2026-12-02T15:40:50Z",
+    "generator": "lpaport 0.1.0 (R)",
+    "source": "mclust 6.1.2",
+    "mclust_model": "EEI",
+    "n_calibration": 800,
+    "loglik": -5409.7512972980649,
+    "bic": -11040.094781609172,
+    "recipe_check": {
+      "n": 800,
+      "max_abs_diff": 0
+    }
+  },
+  "dims": ["PROBLEM", "QUESTION", "HYPOTHESIS", "DESIGN", "ANALYSIS", "CONCLUSION"],
+  "preprocess": {
+    "inputs": [
+      {
+        "name": "I1_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I1_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I2_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I2_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I3_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I3_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I4_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I4_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I5_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I5_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I6_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I6_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I7_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I7_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I8_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I8_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I9_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I9_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I10_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I10_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I11_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I11_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I12_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I12_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I13_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I13_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I14_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I14_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I15_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I15_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I16_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I16_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I17_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I17_reason",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I18_answer",
+        "values": [0, 1],
+        "missing": 0
+      },
+      {
+        "name": "I18_reason",
+        "values": [0, 1],
+        "missing": 0
+      }
+    ],
+    "steps": [
+      {
+        "op": "combine",
+        "output": "I1",
+        "inputs": ["I1_answer", "I1_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I2",
+        "inputs": ["I2_answer", "I2_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I3",
+        "inputs": ["I3_answer", "I3_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I4",
+        "inputs": ["I4_answer", "I4_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I5",
+        "inputs": ["I5_answer", "I5_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I6",
+        "inputs": ["I6_answer", "I6_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I7",
+        "inputs": ["I7_answer", "I7_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I8",
+        "inputs": ["I8_answer", "I8_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I9",
+        "inputs": ["I9_answer", "I9_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I10",
+        "inputs": ["I10_answer", "I10_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I11",
+        "inputs": ["I11_answer", "I11_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I12",
+        "inputs": ["I12_answer", "I12_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I13",
+        "inputs": ["I13_answer", "I13_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I14",
+        "inputs": ["I14_answer", "I14_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I15",
+        "inputs": ["I15_answer", "I15_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I16",
+        "inputs": ["I16_answer", "I16_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I17",
+        "inputs": ["I17_answer", "I17_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "combine",
+        "output": "I18",
+        "inputs": ["I18_answer", "I18_reason"],
+        "table": [
+          [0, 0, 1],
+          [0, 1, 2],
+          [1, 0, 3],
+          [1, 1, 4]
+        ]
+      },
+      {
+        "op": "weighted_mean",
+        "output": "PROBLEM",
+        "inputs": ["I1", "I2", "I3"],
+        "weights": [1.2, 0.80000000000000004, 1]
+      },
+      {
+        "op": "weighted_mean",
+        "output": "QUESTION",
+        "inputs": ["I4", "I5", "I6"],
+        "weights": [1.2, 0.80000000000000004, 1]
+      },
+      {
+        "op": "weighted_mean",
+        "output": "HYPOTHESIS",
+        "inputs": ["I7", "I8", "I9"],
+        "weights": [1.2, 0.80000000000000004, 1]
+      },
+      {
+        "op": "weighted_mean",
+        "output": "DESIGN",
+        "inputs": ["I10", "I11", "I12"],
+        "weights": [1.2, 0.80000000000000004, 1]
+      },
+      {
+        "op": "weighted_mean",
+        "output": "ANALYSIS",
+        "inputs": ["I13", "I14", "I15"],
+        "weights": [1.2, 0.80000000000000004, 1]
+      },
+      {
+        "op": "weighted_mean",
+        "output": "CONCLUSION",
+        "inputs": ["I16", "I17", "I18"],
+        "weights": [1.2, 0.80000000000000004, 1]
+      }
+    ],
+    "selfcheck": [
+      {
+        "raw": {
+          "I1_answer": 0,
+          "I1_reason": 0,
+          "I2_answer": 0,
+          "I2_reason": 0,
+          "I3_answer": 0,
+          "I3_reason": 0,
+          "I4_answer": 0,
+          "I4_reason": 0,
+          "I5_answer": 0,
+          "I5_reason": 0,
+          "I6_answer": 0,
+          "I6_reason": 0,
+          "I7_answer": 0,
+          "I7_reason": 0,
+          "I8_answer": 0,
+          "I8_reason": 0,
+          "I9_answer": 0,
+          "I9_reason": 0,
+          "I10_answer": 0,
+          "I10_reason": 0,
+          "I11_answer": 0,
+          "I11_reason": 0,
+          "I12_answer": 0,
+          "I12_reason": 0,
+          "I13_answer": 0,
+          "I13_reason": 0,
+          "I14_answer": 0,
+          "I14_reason": 0,
+          "I15_answer": 0,
+          "I15_reason": 0,
+          "I16_answer": 0,
+          "I16_reason": 0,
+          "I17_answer": 0,
+          "I17_reason": 0,
+          "I18_answer": 0,
+          "I18_reason": 0
+        },
+        "status": "ok",
+        "dims": [1, 1, 1, 1, 1, 1]
+      },
+      {
+        "raw": {
+          "I1_answer": 1,
+          "I1_reason": 1,
+          "I2_answer": 1,
+          "I2_reason": 1,
+          "I3_answer": 1,
+          "I3_reason": 1,
+          "I4_answer": 1,
+          "I4_reason": 1,
+          "I5_answer": 1,
+          "I5_reason": 1,
+          "I6_answer": 1,
+          "I6_reason": 1,
+          "I7_answer": 1,
+          "I7_reason": 1,
+          "I8_answer": 1,
+          "I8_reason": 1,
+          "I9_answer": 1,
+          "I9_reason": 1,
+          "I10_answer": 1,
+          "I10_reason": 1,
+          "I11_answer": 1,
+          "I11_reason": 1,
+          "I12_answer": 1,
+          "I12_reason": 1,
+          "I13_answer": 1,
+          "I13_reason": 1,
+          "I14_answer": 1,
+          "I14_reason": 1,
+          "I15_answer": 1,
+          "I15_reason": 1,
+          "I16_answer": 1,
+          "I16_reason": 1,
+          "I17_answer": 1,
+          "I17_reason": 1,
+          "I18_answer": 1,
+          "I18_reason": 1
+        },
+        "status": "ok",
+        "dims": [4, 4, 4, 4, 4, 4]
+      },
+      {
+        "raw": {
+          "I1_answer": 0,
+          "I1_reason": 1,
+          "I2_answer": 0,
+          "I2_reason": 1,
+          "I3_answer": 0,
+          "I3_reason": 1,
+          "I4_answer": 0,
+          "I4_reason": 1,
+          "I5_answer": 0,
+          "I5_reason": 1,
+          "I6_answer": 0,
+          "I6_reason": 1,
+          "I7_answer": 0,
+          "I7_reason": 1,
+          "I8_answer": 0,
+          "I8_reason": 1,
+          "I9_answer": 0,
+          "I9_reason": 1,
+          "I10_answer": 0,
+          "I10_reason": 1,
+          "I11_answer": 0,
+          "I11_reason": 1,
+          "I12_answer": 0,
+          "I12_reason": 1,
+          "I13_answer": 0,
+          "I13_reason": 1,
+          "I14_answer": 0,
+          "I14_reason": 1,
+          "I15_answer": 0,
+          "I15_reason": 1,
+          "I16_answer": 0,
+          "I16_reason": 1,
+          "I17_answer": 0,
+          "I17_reason": 1,
+          "I18_answer": 0,
+          "I18_reason": 1
+        },
+        "status": "ok",
+        "dims": [2, 2, 2, 2, 2, 2]
+      },
+      {
+        "raw": {
+          "I1_answer": 0,
+          "I1_reason": 0,
+          "I2_answer": 0,
+          "I2_reason": 0,
+          "I3_answer": 0,
+          "I3_reason": 0,
+          "I4_answer": 0,
+          "I4_reason": 0,
+          "I5_answer": 0,
+          "I5_reason": 0,
+          "I6_answer": 0,
+          "I6_reason": 0,
+          "I7_answer": 0,
+          "I7_reason": 0,
+          "I8_answer": 0,
+          "I8_reason": 0,
+          "I9_answer": 0,
+          "I9_reason": 0,
+          "I10_answer": 0,
+          "I10_reason": 0,
+          "I11_answer": 0,
+          "I11_reason": 0,
+          "I12_answer": 0,
+          "I12_reason": 0,
+          "I13_answer": 0,
+          "I13_reason": 0,
+          "I14_answer": 0,
+          "I14_reason": 0,
+          "I15_answer": 0,
+          "I15_reason": 0,
+          "I16_answer": 0,
+          "I16_reason": 0,
+          "I17_answer": 0,
+          "I17_reason": 0,
+          "I18_answer": 0,
+          "I18_reason": 0
+        },
+        "status": "ok",
+        "dims": [1, 1, 1, 1, 1, 1]
+      },
+      {
+        "raw": {
+          "I1_answer": 0,
+          "I1_reason": 1,
+          "I2_answer": 1,
+          "I2_reason": 0,
+          "I3_answer": 0,
+          "I3_reason": 1,
+          "I4_answer": 1,
+          "I4_reason": 0,
+          "I5_answer": 0,
+          "I5_reason": 1,
+          "I6_answer": 1,
+          "I6_reason": 0,
+          "I7_answer": 0,
+          "I7_reason": 1,
+          "I8_answer": 1,
+          "I8_reason": 0,
+          "I9_answer": 0,
+          "I9_reason": 1,
+          "I10_answer": 1,
+          "I10_reason": 0,
+          "I11_answer": 0,
+          "I11_reason": 1,
+          "I12_answer": 1,
+          "I12_reason": 0,
+          "I13_answer": 0,
+          "I13_reason": 1,
+          "I14_answer": 1,
+          "I14_reason": 0,
+          "I15_answer": 0,
+          "I15_reason": 1,
+          "I16_answer": 1,
+          "I16_reason": 0,
+          "I17_answer": 0,
+          "I17_reason": 1,
+          "I18_answer": 1,
+          "I18_reason": 0
+        },
+        "status": "ok",
+        "dims": [2.2666666666666666, 2.7333333333333329, 2.2666666666666666, 2.7333333333333329, 2.2666666666666666, 2.7333333333333329]
+      },
+      {
+        "raw": {
+          "I1_answer": null,
+          "I1_reason": 1,
+          "I2_answer": 0,
+          "I2_reason": 1,
+          "I3_answer": 0,
+          "I3_reason": 1,
+          "I4_answer": 0,
+          "I4_reason": 1,
+          "I5_answer": 0,
+          "I5_reason": 1,
+          "I6_answer": 0,
+          "I6_reason": 1,
+          "I7_answer": 0,
+          "I7_reason": 1,
+          "I8_answer": 0,
+          "I8_reason": 1,
+          "I9_answer": 0,
+          "I9_reason": 1,
+          "I10_answer": 0,
+          "I10_reason": 1,
+          "I11_answer": 0,
+          "I11_reason": 1,
+          "I12_answer": 0,
+          "I12_reason": 1,
+          "I13_answer": 0,
+          "I13_reason": 1,
+          "I14_answer": 0,
+          "I14_reason": 1,
+          "I15_answer": 0,
+          "I15_reason": 1,
+          "I16_answer": 0,
+          "I16_reason": 1,
+          "I17_answer": 0,
+          "I17_reason": 1,
+          "I18_answer": 0,
+          "I18_reason": 1
+        },
+        "status": "ok",
+        "dims": [2, 2, 2, 2, 2, 2]
+      },
+      {
+        "raw": {
+          "I1_answer": 1001,
+          "I1_reason": 1,
+          "I2_answer": 0,
+          "I2_reason": 1,
+          "I3_answer": 0,
+          "I3_reason": 1,
+          "I4_answer": 0,
+          "I4_reason": 1,
+          "I5_answer": 0,
+          "I5_reason": 1,
+          "I6_answer": 0,
+          "I6_reason": 1,
+          "I7_answer": 0,
+          "I7_reason": 1,
+          "I8_answer": 0,
+          "I8_reason": 1,
+          "I9_answer": 0,
+          "I9_reason": 1,
+          "I10_answer": 0,
+          "I10_reason": 1,
+          "I11_answer": 0,
+          "I11_reason": 1,
+          "I12_answer": 0,
+          "I12_reason": 1,
+          "I13_answer": 0,
+          "I13_reason": 1,
+          "I14_answer": 0,
+          "I14_reason": 1,
+          "I15_answer": 0,
+          "I15_reason": 1,
+          "I16_answer": 0,
+          "I16_reason": 1,
+          "I17_answer": 0,
+          "I17_reason": 1,
+          "I18_answer": 0,
+          "I18_reason": 1
+        },
+        "status": "invalid",
+        "dims": null
+      }
+    ]
+  },
+  "model": {
+    "type": "gaussian_mixture",
+    "covariance_form": "diagonal",
+    "classes": [
+      {
+        "profile": 1,
+        "mclust_class": 1,
+        "proportion": 0.39728252553332977,
+        "mean": [1.5465556714040991, 1.4463731287060204, 1.6392119839738959, 1.5865793518183455, 1.5406157317671838, 1.5632511761973811],
+        "log_det": -6.0307089000298424,
+        "inv_sd": [1.4829878348715033, 2.0917120336160351, 1.5321031126520737, 1.6919723656900112, 1.6033473816466655, 1.581988885028814]
+      },
+      {
+        "profile": 2,
+        "mclust_class": 3,
+        "proportion": 0.14169254984598523,
+        "mean": [2.5266351918916059, 3.7215220851349473, 3.1259343755317723, 2.1221367123556978, 1.7996196513425722, 2.0327580418761571],
+        "log_det": -6.0307089000298424,
+        "inv_sd": [1.4829878348715033, 2.0917120336160351, 1.5321031126520737, 1.6919723656900112, 1.6033473816466655, 1.581988885028814]
+      },
+      {
+        "profile": 3,
+        "mclust_class": 2,
+        "proportion": 0.17496755084522878,
+        "mean": [2.1521526792184407, 1.4876535286090564, 2.9959074028221888, 3.6046920658657013, 2.979948213396693, 3.193350074784199],
+        "log_det": -6.0307089000298424,
+        "inv_sd": [1.4829878348715033, 2.0917120336160351, 1.5321031126520737, 1.6919723656900112, 1.6033473816466655, 1.581988885028814]
+      },
+      {
+        "profile": 4,
+        "mclust_class": 4,
+        "proportion": 0.28605737377545554,
+        "mean": [3.5538378567386371, 3.7033183307175004, 3.6461037502329616, 3.5780746723306138, 3.4482127617498795, 3.6106567223293871],
+        "log_det": -6.0307089000298424,
+        "inv_sd": [1.4829878348715033, 2.0917120336160351, 1.5321031126520737, 1.6919723656900112, 1.6033473816466655, 1.581988885028814]
+      }
+    ],
+    "noise": null
+  },
+  "profiles": [
+    {
+      "id": 1,
+      "label": "Developing",
+      "description": null,
+      "mclust_class": 1
+    },
+    {
+      "id": 2,
+      "label": "Design-leaning",
+      "description": null,
+      "mclust_class": 3
+    },
+    {
+      "id": 3,
+      "label": "Question-leaning",
+      "description": null,
+      "mclust_class": 2
+    },
+    {
+      "id": 4,
+      "label": "Proficient",
+      "description": null,
+      "mclust_class": 4
+    }
+  ],
+  "decision": {
+    "borderline_threshold": 0.69999999999999996
+  },
+  "region": {
+    "min": [1, 1, 1, 1, 1, 1],
+    "max": [4, 4, 4, 4, 4, 4],
+    "mahalanobis2_max": 27.012040327355407,
+    "quantile": 0.999,
+    "n": 800
+  },
+  "selfcheck": [
+    {
+      "input": [2.3655833333333343, 2.4215833333333303, 2.6613333333333333, 2.5852499999999994, 2.3748333333333327, 2.5006666666666679],
+      "posterior": [0.078962635109894638, 0.33668637205160717, 0.58215154278268599, 0.0021994500558115584],
+      "noise": null
+    },
+    {
+      "input": [3.6666666666666665, 4, 4, 3.3333333333333335, 1, 3.3333333333333335],
+      "posterior": [2.9775922285171842e-12, 0.50082779528530152, 1.6305708540867915e-07, 0.49917204165463541],
+      "noise": null
+    },
+    {
+      "input": [8.0458861892956008, 6.8684636812207529, 7.9161855037380526, 7.5461572078058801, 7.7421709535196896, 7.7926941565652763],
+      "posterior": [2.2520158391326659e-75, 1.1074146448214518e-34, 3.7237354225927385e-33, 1],
+      "noise": null
+    }
+  ]
+}

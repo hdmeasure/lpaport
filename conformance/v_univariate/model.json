@@ -1,0 +1,95 @@
+{
+  "lpaport": "1.0",
+  "meta": {
+    "model_version": "test",
+    "description": null,
+    "created": "2026-12-02T15:40:49Z",
+    "generator": "lpaport 0.1.0 (R)",
+    "source": "mclust 6.1.2",
+    "mclust_model": "V",
+    "n_calibration": 300,
+    "loglik": -733.16547576213759,
+    "bic": -1511.9612113215248,
+    "recipe_check": null
+  },
+  "dims": ["x1"],
+  "preprocess": null,
+  "model": {
+    "type": "gaussian_mixture",
+    "covariance_form": "diagonal",
+    "classes": [
+      {
+        "profile": 1,
+        "mclust_class": 1,
+        "proportion": 0.23891243338610546,
+        "mean": [-0.23715809309442926],
+        "log_det": -0.66679246674989112,
+        "inv_sd": [1.3957002119265711]
+      },
+      {
+        "profile": 2,
+        "mclust_class": 2,
+        "proportion": 0.441385587930543,
+        "mean": [2.5660891003814648],
+        "log_det": 0.59396229508689502,
+        "inv_sd": [0.74305802069894489]
+      },
+      {
+        "profile": 3,
+        "mclust_class": 3,
+        "proportion": 0.31970197868335171,
+        "mean": [6.9899234167294262],
+        "log_det": 1.2842358148788435,
+        "inv_sd": [0.52617684925448449]
+      }
+    ],
+    "noise": null
+  },
+  "profiles": [
+    {
+      "id": 1,
+      "label": "Profile 1",
+      "description": null,
+      "mclust_class": 1
+    },
+    {
+      "id": 2,
+      "label": "Profile 2",
+      "description": null,
+      "mclust_class": 2
+    },
+    {
+      "id": 3,
+      "label": "Profile 3",
+      "description": null,
+      "mclust_class": 3
+    }
+  ],
+  "decision": {
+    "borderline_threshold": 0.69999999999999996
+  },
+  "region": {
+    "min": [-1.7973820185725378],
+    "max": [12.035031293797797],
+    "mahalanobis2_max": 6.8093952813159468,
+    "quantile": 0.999,
+    "n": 300
+  },
+  "selfcheck": [
+    {
+      "input": [3.3106670763091244],
+      "posterior": [5.1430690772701843e-06, 0.91594501594847599, 0.084049840982446555],
+      "noise": null
+    },
+    {
+      "input": [0.74206178297164138],
+      "posterior": [0.49883920518629715, 0.49827952867894959, 0.0028812661347533135],
+      "noise": null
+    },
+    {
+      "input": [23.438041533608082],
+      "posterior": [2.9180613371247571e-221, 2.1091657910569069e-36, 1],
+      "noise": null
+    }
+  ]
+}

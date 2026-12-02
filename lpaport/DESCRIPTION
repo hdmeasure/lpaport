@@ -1,0 +1,37 @@
+Package: lpaport
+Type: Package
+Title: Portable Latent Profile Models for Deployment Outside R
+Version: 0.1.0
+Authors@R: 
+    person("Hasan", "Djidu", email = "hasandjidu@gmail.com",
+           role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0003-1110-6815"))
+Description: Exports Gaussian mixture (latent profile) models fitted with
+    'mclust' or 'tidyLPA' to a self-describing JSON file that can be scored
+    in any programming language with elementary arithmetic only. Provides a
+    reference scorer that reads the JSON file, a stable ordering of profiles
+    across recalibrations, automatically generated conformance test cases
+    whose expected values come from 'mclust' itself, and an equivalence
+    check against the original model. Classification output carries a
+    borderline flag and a warning for response patterns outside the
+    calibration region. The mixture models are described in Scrucca, Fop,
+    Murphy, and Raftery (2016) <doi:10.32614/RJ-2016-021>.
+License: MIT + file LICENSE
+URL: https://github.com/hdmeasure/lpaport
+BugReports: https://github.com/hdmeasure/lpaport/issues
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: 
+    jsonlite,
+    stats,
+    utils
+Suggests: 
+    knitr,
+    mclust,
+    rmarkdown,
+    tidyLPA,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+RoxygenNote: 8.0.0
+LazyData: true
+VignetteBuilder: knitr
