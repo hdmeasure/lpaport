@@ -1,4 +1,4 @@
-# lpaport
+# lpaport <img src="lpaport/man/figures/logo.png" align="right" height="139" alt="lpaport logo" />
 
 Portable latent profile (Gaussian mixture) models. Fit a model in R with
 `mclust` or `tidyLPA`, export it to one self-describing JSON file, classify new

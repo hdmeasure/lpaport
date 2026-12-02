@@ -1,4 +1,4 @@
-# lpaport
+# lpaport <img src="man/figures/logo.png" align="right" height="139" alt="lpaport logo" />
 
 Portable latent profile (Gaussian mixture) models: fit in R, classify
 anywhere, and verify that every scorer agrees with `mclust`.
