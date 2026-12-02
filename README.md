@@ -28,7 +28,7 @@ npm install lpaport
 In Google Apps Script, copy `js/lpaport.js` into the project. For Python:
 
 ```bash
-pip install "git+https://github.com/hdmeasure/lpaport.git#subdirectory=python"
+pip install lpaport
 ```
 
 ## Verify
