@@ -16,6 +16,14 @@
 #' @param which For 'tidyLPA' results holding several models, the model to use.
 #' @return An integer vector `perm`; `perm[j]` is the mclust class that becomes
 #'   profile `j`. Pass it to [lpa_export()] as `order`.
+#' @examplesIf requireNamespace("mclust", quietly = TRUE)
+#' library(mclust)
+#' fit <- Mclust(iris[, 1:4], G = 3, modelNames = "VVV", verbose = FALSE)
+#' lpa_order(fit, by = "mean")
+#' lpa_order(fit, by = "size")
+#' # keep the profile order of an earlier calibration
+#' earlier <- lpa_export(fit, order = "size")
+#' lpa_order(fit, by = "reference", reference = earlier)
 #' @export
 lpa_order <- function(fit, by = c("mean", "size", "reference"),
                       reference = NULL, which = 1L) {

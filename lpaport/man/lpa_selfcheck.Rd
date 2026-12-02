@@ -19,3 +19,10 @@ A list with `pass` and `max_diff`.
 Checks the classification arithmetic and, when the model carries a
 preprocessing recipe, the recipe as well.
 }
+\examples{
+\dontshow{if (requireNamespace("mclust", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+library(mclust)
+fit <- Mclust(iris[, 1:4], G = 3, modelNames = "VVV", verbose = FALSE)
+lpa_selfcheck(lpa_export(fit))
+\dontshow{\}) # examplesIf}
+}

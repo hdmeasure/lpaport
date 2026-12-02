@@ -51,3 +51,12 @@ of the arithmetic in [lpa_score()]. The cases cover a typical member of
 each profile, the least certain calibration cases, a random sample, and
 extreme inputs that expose numerical underflow.
 }
+\examples{
+\dontshow{if (requireNamespace("mclust", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+library(mclust)
+fit <- Mclust(iris[, 1:4], G = 3, modelNames = "VVV", verbose = FALSE)
+model <- lpa_export(fit)
+cases <- tempfile(fileext = ".json")
+lpa_test_cases(fit, model, file = cases)
+\dontshow{\}) # examplesIf}
+}

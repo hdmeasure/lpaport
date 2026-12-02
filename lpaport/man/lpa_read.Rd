@@ -15,3 +15,12 @@ An object of class `"lpaport_model"`.
 \description{
 Read a portable latent profile model
 }
+\examples{
+\dontshow{if (requireNamespace("mclust", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+library(mclust)
+fit <- Mclust(iris[, 1:4], G = 3, modelNames = "VVV", verbose = FALSE)
+path <- tempfile(fileext = ".json")
+lpa_export(fit, path)
+lpa_read(path)
+\dontshow{\}) # examplesIf}
+}

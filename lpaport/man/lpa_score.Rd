@@ -43,3 +43,24 @@ logdens_0 = log(p_0) + log_density_0       (noise component, if present)
 posterior = exp(logdens - max(logdens)) / sum(exp(logdens - max(logdens)))
 }
 }
+\examples{
+\dontshow{if (requireNamespace("mclust", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+library(mclust)
+fit <- Mclust(iris[, 1:4], G = 3, modelNames = "VVV", verbose = FALSE)
+model <- lpa_export(fit)
+lpa_score(model, iris[c(1, 51, 101), 1:4])
+
+# a model with a preprocessing recipe scores raw responses
+items <- paste0("I", 1:18)
+category <- sapply(items, function(i) {
+  1 + inquiry_sim[[paste0(i, "_reason")]] + 2 * inquiry_sim[[paste0(i, "_answer")]]
+})
+scores <- sapply(0:5, function(k) category[, 3 * k + 1:3] \%*\% c(1.2, 0.8, 1) / 3)
+colnames(scores) <- c("PROBLEM", "QUESTION", "HYPOTHESIS",
+                      "DESIGN", "ANALYSIS", "CONCLUSION")
+fit2 <- Mclust(scores, G = 4, modelNames = "EEI", verbose = FALSE)
+model2 <- lpa_export(fit2, preprocess = lpa_example_recipe(),
+                     raw_data = inquiry_sim)
+lpa_score(model2, inquiry_sim[1:3, ])
+\dontshow{\}) # examplesIf}
+}

@@ -80,3 +80,12 @@ The file also embeds three self-check cases whose posteriors were computed
 by 'mclust' itself. Scorers evaluate them on loading and refuse to run if
 they disagree, which catches corrupted files and faulty implementations.
 }
+\examples{
+\dontshow{if (requireNamespace("mclust", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+library(mclust)
+fit <- Mclust(iris[, 1:4], G = 3, modelNames = "VVV", verbose = FALSE)
+path <- tempfile(fileext = ".json")
+model <- lpa_export(fit, path, labels = c("Low", "Middle", "High"))
+model
+\dontshow{\}) # examplesIf}
+}

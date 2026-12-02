@@ -35,3 +35,14 @@ model is re-estimated. `lpa_order()` returns a permutation that puts the
 classes in a reproducible order, so that "profile 2" keeps its meaning in
 the deployed platform across recalibrations.
 }
+\examples{
+\dontshow{if (requireNamespace("mclust", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+library(mclust)
+fit <- Mclust(iris[, 1:4], G = 3, modelNames = "VVV", verbose = FALSE)
+lpa_order(fit, by = "mean")
+lpa_order(fit, by = "size")
+# keep the profile order of an earlier calibration
+earlier <- lpa_export(fit, order = "size")
+lpa_order(fit, by = "reference", reference = earlier)
+\dontshow{\}) # examplesIf}
+}

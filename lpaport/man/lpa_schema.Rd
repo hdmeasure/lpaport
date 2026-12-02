@@ -13,3 +13,7 @@ File path of the JSON Schema (draft 2020-12) describing files
 \description{
 Path to the JSON Schema of the model file
 }
+\examples{
+schema <- lpa_schema()
+basename(schema)
+}

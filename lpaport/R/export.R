@@ -39,6 +39,12 @@
 #'   reproduces every double exactly.
 #' @return An object of class `"lpaport_model"` (invisibly when `file` is
 #'   given), identical to what [lpa_read()] returns for the written file.
+#' @examplesIf requireNamespace("mclust", quietly = TRUE)
+#' library(mclust)
+#' fit <- Mclust(iris[, 1:4], G = 3, modelNames = "VVV", verbose = FALSE)
+#' path <- tempfile(fileext = ".json")
+#' model <- lpa_export(fit, path, labels = c("Low", "Middle", "High"))
+#' model
 #' @export
 lpa_export <- function(fit, file = NULL, order = "mean", labels = NULL,
                        descriptions = NULL, borderline = 0.70, data = NULL,
@@ -199,6 +205,12 @@ lpa_export <- function(fit, file = NULL, order = "mean", labels = NULL,
 #'
 #' @param file Path to a JSON file written by [lpa_export()], or a JSON string.
 #' @return An object of class `"lpaport_model"`.
+#' @examplesIf requireNamespace("mclust", quietly = TRUE)
+#' library(mclust)
+#' fit <- Mclust(iris[, 1:4], G = 3, modelNames = "VVV", verbose = FALSE)
+#' path <- tempfile(fileext = ".json")
+#' lpa_export(fit, path)
+#' lpa_read(path)
 #' @export
 lpa_read <- function(file) {
   raw <- jsonlite::fromJSON(file, simplifyVector = FALSE)
@@ -209,6 +221,9 @@ lpa_read <- function(file) {
 #'
 #' @return File path of the JSON Schema (draft 2020-12) describing files
 #'   written by [lpa_export()].
+#' @examples
+#' schema <- lpa_schema()
+#' basename(schema)
 #' @export
 lpa_schema <- function() {
   system.file("schema", "lpaport-1.0.schema.json", package = "lpaport")

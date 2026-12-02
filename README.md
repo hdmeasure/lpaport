@@ -19,7 +19,13 @@ with `mclust`.
 remotes::install_github("hdmeasure/lpaport", subdir = "lpaport")
 ```
 
-For JavaScript, copy `js/lpaport.js`. For Python:
+For JavaScript (browsers and Node.js):
+
+```bash
+npm install lpaport
+```
+
+In Google Apps Script, copy `js/lpaport.js` into the project. For Python:
 
 ```bash
 pip install "git+https://github.com/hdmeasure/lpaport.git#subdirectory=python"

@@ -20,6 +20,12 @@
 #' @param tolerance Tolerance written into the file for posterior probabilities.
 #' @param which For 'tidyLPA' results holding several models, the model to use.
 #' @return The test cases as a list (invisibly when `file` is given).
+#' @examplesIf requireNamespace("mclust", quietly = TRUE)
+#' library(mclust)
+#' fit <- Mclust(iris[, 1:4], G = 3, modelNames = "VVV", verbose = FALSE)
+#' model <- lpa_export(fit)
+#' cases <- tempfile(fileext = ".json")
+#' lpa_test_cases(fit, model, file = cases)
 #' @export
 lpa_test_cases <- function(fit, model, data = NULL, n_random = 30L,
                            n_borderline = 5L, file = NULL, seed = 2026L,
@@ -177,6 +183,11 @@ lpa_test_cases <- function(fit, model, data = NULL, n_random = 30L,
 #' @param cases Test cases from [lpa_test_cases()] or the path to their file.
 #' @return An object of class `"lpaport_conformance"`: a data frame with one
 #'   row per case.
+#' @examplesIf requireNamespace("mclust", quietly = TRUE)
+#' library(mclust)
+#' fit <- Mclust(iris[, 1:4], G = 3, modelNames = "VVV", verbose = FALSE)
+#' model <- lpa_export(fit)
+#' lpa_conform(model, lpa_test_cases(fit, model))
 #' @export
 lpa_conform <- function(model, cases) {
   if (!inherits(model, "lpaport_model")) model <- lpa_read(model)
@@ -239,6 +250,10 @@ print.lpaport_conformance <- function(x, ...) {
 #' @param which For 'tidyLPA' results holding several models, the model to use.
 #' @return An object of class `"lpaport_check"` with the largest absolute
 #'   difference in posteriors and the agreement of the assigned profiles.
+#' @examplesIf requireNamespace("mclust", quietly = TRUE)
+#' library(mclust)
+#' fit <- Mclust(iris[, 1:4], G = 3, modelNames = "VVV", verbose = FALSE)
+#' lpa_check(fit, lpa_export(fit))
 #' @export
 lpa_check <- function(fit, model, data = NULL, which = 1L) {
   mc <- as_mclust(fit, which)

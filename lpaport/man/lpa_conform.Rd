@@ -21,3 +21,11 @@ posteriors must agree within the tolerance stated in the file and every
 decision (profile, borderline flag, second profile, region flags) must
 agree exactly.
 }
+\examples{
+\dontshow{if (requireNamespace("mclust", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+library(mclust)
+fit <- Mclust(iris[, 1:4], G = 3, modelNames = "VVV", verbose = FALSE)
+model <- lpa_export(fit)
+lpa_conform(model, lpa_test_cases(fit, model))
+\dontshow{\}) # examplesIf}
+}

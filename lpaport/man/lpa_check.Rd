@@ -23,3 +23,10 @@ An object of class `"lpaport_check"` with the largest absolute
 Scores data with [lpa_score()] (which reads only the exported model) and
 with `predict()` in 'mclust', and compares the posterior probabilities.
 }
+\examples{
+\dontshow{if (requireNamespace("mclust", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+library(mclust)
+fit <- Mclust(iris[, 1:4], G = 3, modelNames = "VVV", verbose = FALSE)
+lpa_check(fit, lpa_export(fit))
+\dontshow{\}) # examplesIf}
+}
